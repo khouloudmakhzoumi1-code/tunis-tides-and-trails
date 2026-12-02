@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Listings live in src/lib/activities.ts as static sample data (no backend yet); keep all pages reading from it.
+- Favorites are stored per-device in localStorage via src/hooks/use-favorites.ts (no accounts).
+- Maps use Leaflet + OpenStreetMap, loaded through ClientMap (lazy + ClientOnly) because Leaflet needs window.
+- Explore filters live in URL search params so results are shareable.
