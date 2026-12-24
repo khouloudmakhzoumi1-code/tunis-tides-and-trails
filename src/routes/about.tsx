@@ -18,7 +18,7 @@ function About() {
           <div>
             <h2 className="font-display text-3xl text-primary">The project</h2>
             <p className="mt-4 leading-relaxed text-foreground/85">
-              Tunis has a remarkable coastline and green spaces, yet information about water sports and outdoor stays is scattered. Tunis Outdoor Experiences brings it together in one place so local and international visitors can discover, compare and plan their leisure time in the capital.
+              Tunis has a remarkable coastline and green spaces, yet information about water sports and outdoor stays is scattered. Bar w Bhar brings it together in one place so local and international visitors can discover, compare and plan their leisure time in the capital.
             </p>
           </div>
           <div className="space-y-5">

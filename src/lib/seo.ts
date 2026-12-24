@@ -1,5 +1,5 @@
 export function pageHead(title: string, description: string) {
-  const t = `${title} | Tunis Outdoor Experiences`;
+  const t = `${title} | Bar w Bhar`;
   return {
     meta: [
       { title: t },

@@ -30,7 +30,10 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## Project rules
-- Listings live in src/lib/activities.ts as static sample data (no backend yet); keep all pages reading from it.
+- Listings live in src/lib/activities.ts as static sample data; keep all pages reading from it until verified provider data is supplied.
 - Favorites are stored per-device in localStorage via src/hooks/use-favorites.ts (no accounts).
 - Maps use Leaflet + OpenStreetMap, loaded through ClientMap (lazy + ClientOnly) because Leaflet needs window.
 - Explore filters live in URL search params so results are shareable.
+
+- Account state uses one root AccountProvider with Cloud Auth; keep public browsing open and auth subscriptions centralized to avoid competing session listeners.
+- Contact submissions use a validated server function with private Cloud storage and owner notifications; this preserves messages without exposing them to visitors.

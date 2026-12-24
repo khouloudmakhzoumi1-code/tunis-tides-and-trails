@@ -6,6 +6,7 @@ import { CardGrid } from "@/components/site/ActivityCard";
 import { ClientMap } from "@/components/site/ClientMap";
 import { useFavorites } from "@/hooks/use-favorites";
 import { cn } from "@/lib/utils";
+import { ReservationPreview } from "@/components/site/ReservationPreview";
 
 export const Route = createFileRoute("/activity/$id")({
   loader: ({ params }) => {
@@ -15,8 +16,8 @@ export const Route = createFileRoute("/activity/$id")({
   },
   head: ({ loaderData }) => {
     const a = loaderData?.activity;
-    if (!a) return { meta: [{ title: "Activity not found | Tunis Outdoor Experiences" }, { name: "robots", content: "noindex" }] };
-    const t = `${a.name} | Tunis Outdoor Experiences`;
+    if (!a) return { meta: [{ title: "Activity not found | Bar w Bhar" }, { name: "robots", content: "noindex" }] };
+    const t = `${a.name} | Bar w Bhar`;
     return { meta: [{ title: t }, { name: "description", content: a.summary }, { property: "og:title", content: t }, { property: "og:description", content: a.summary }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" }] };
   },
   notFoundComponent: () => (
@@ -32,7 +33,7 @@ export const Route = createFileRoute("/activity/$id")({
 function Detail() {
   const { activity: a } = Route.useLoaderData();
   const [img, setImg] = useState(0);
-  const [contactOpen, setContactOpen] = useState(false);
+
   const { has, toggle } = useFavorites();
   const saved = has(a.id);
   const similar = ACTIVITIES.filter((x) => x.id !== a.id && x.category === a.category).slice(0, 3);
@@ -57,7 +58,7 @@ function Detail() {
         <img src={a.gallery[img] ?? a.image} alt={a.name} fetchPriority="high" className="aspect-[16/9] w-full rounded-2xl object-cover" />
         <div className="grid grid-cols-3 gap-3 md:grid-cols-1">
           {a.gallery.map((g, i) => (
-            <button key={i} onClick={() => setImg(i)} className={cn("overflow-hidden rounded-xl ring-offset-2 ring-offset-background", i === img && "ring-3 ring-accent")}>
+            <button key={i} aria-label={`View image ${i + 1}`} onClick={() => setImg(i)} className={cn("overflow-hidden rounded-xl ring-offset-2 ring-offset-background", i === img && "ring-3 ring-accent")}>
               <img src={g} alt="" className="aspect-[4/3] h-full w-full object-cover" />
             </button>
           ))}
@@ -85,7 +86,7 @@ function Detail() {
           <p className="-mt-4 text-3xl font-semibold text-primary">{a.price} TND <span className="text-base font-normal text-muted-foreground">/ person</span></p>
           <ul className="space-y-3 text-sm">
             <li className="flex gap-3"><Clock className="h-4 w-4 shrink-0 text-accent" />Duration: {a.durationLabel}</li>
-            <li className="flex gap-3"><Clock className="h-4 w-4 shrink-0 text-accent" />{a.hours}</li>
+            <li className="flex gap-3"><Clock className="h-4 w-4 shrink-0 text-accent" />Sample schedule: {a.hours}</li>
             <li className="flex gap-3"><Wallet className="h-4 w-4 shrink-0 text-accent" />Payment terms set by the provider</li>
           </ul>
           <div className="rounded-xl bg-muted p-4 text-sm">
@@ -94,12 +95,13 @@ function Detail() {
             <p className="mt-2 flex items-center gap-2 text-muted-foreground"><Phone className="h-3.5 w-3.5" />+216 XX XXX XXX</p>
             <p className="flex items-center gap-2 text-muted-foreground"><Mail className="h-3.5 w-3.5" />provider@example.com</p>
           </div>
-          <button onClick={() => setContactOpen(true)} className="w-full rounded-full bg-accent py-3 font-semibold text-accent-foreground hover:opacity-90">Book Now</button>
-          <Link to="/contact" className="block w-full rounded-full border border-primary py-3 text-center font-semibold text-primary hover:bg-muted">Contact Provider</Link>
-          {contactOpen && <p className="rounded-xl bg-secondary p-3 text-sm text-secondary-foreground">Online booking is coming soon. For now, please contact the provider to check availability.</p>}
+          <ReservationPreview key={a.id} activity={a} />
+          <Link to="/contact" className="block w-full rounded-full border border-primary py-3 text-center font-semibold text-primary hover:bg-muted">Ask about this experience</Link>
           <p className="text-xs text-muted-foreground">Sample information — prices and availability are not confirmed.</p>
         </aside>
       </div>
+
+      <section className="mt-12 rounded-2xl bg-muted p-6"><h2 className="font-display text-2xl text-primary">Traveller reviews</h2><p className="mt-2 text-sm text-muted-foreground">No verified reviews, ratings or traveller photos yet. These are sample experiences.</p></section>
 
       <section className="mt-20">
         <h2 className="mb-6 font-display text-3xl text-primary">Similar experiences</h2>

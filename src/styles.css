@@ -71,6 +71,8 @@
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-camping: var(--camping);
+  --color-chocolate: var(--chocolate);
+  --color-sky: var(--sky);
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-display: "DM Serif Display", Georgia, serif;
   --shadow-card: var(--shadow-card);
@@ -78,7 +80,9 @@
 
 :root {
   --radius: 1rem;
-  --background: oklch(0.975 0.006 110);
+  --chocolate: oklch(0.34 0.05 45);
+  --sky: oklch(0.79 0.055 245);
+  --background: oklch(0.976 0.009 85);
   --foreground: oklch(0.29 0.055 240);
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.29 0.055 240);
@@ -86,11 +90,11 @@
   --popover-foreground: oklch(0.29 0.055 240);
   --primary: oklch(0.31 0.06 240);
   --primary-foreground: oklch(0.975 0.006 110);
-  --secondary: oklch(0.88 0.04 85);
+  --secondary: oklch(0.9 0.035 85);
   --secondary-foreground: oklch(0.29 0.055 240);
   --muted: oklch(0.94 0.015 90);
   --muted-foreground: oklch(0.48 0.03 240);
-  --accent: oklch(0.64 0.11 205);
+  --accent: oklch(0.49 0.09 230);
   --accent-foreground: oklch(0.99 0 0);
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.984 0.003 247.858);
@@ -128,4 +132,16 @@
 
 @utility bg-hero-overlay {
   background-image: var(--gradient-hero);
+}
+
+@keyframes cinematic-zoom { from { transform: scale(1); } to { transform: scale(1.075); } }
+@keyframes gentle-reveal { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes logo-reveal { from { opacity: 0; clip-path: inset(0 0 100% 0); transform: translateY(10px); } to { opacity: 1; clip-path: inset(0); transform: translateY(0); } }
+.cinematic-image { animation: cinematic-zoom 18s ease-in-out infinite alternate; }
+.motion-enter { animation: gentle-reveal 750ms ease-out both; }
+.logo-reveal { animation: logo-reveal 1.25s cubic-bezier(.2,.7,.3,1) both; }
+.google-signin { background: oklch(1 0 0); border-color: oklch(.57 .005 150); color: oklch(.24 0 0); }
+.google-signin:hover { background: oklch(.96 0 0); color: oklch(.24 0 0); }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
 }

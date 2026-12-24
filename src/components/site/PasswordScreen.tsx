@@ -1,0 +1,17 @@
+import { useEffect, useState } from "react";
+import { Link } from "@tanstack/react-router";
+import { supabase } from "@/integrations/supabase/client";
+import { BrandLogo } from "./Logo";
+import { Button } from "@/components/ui/button";
+import { registrationError } from "@/lib/journey-validation";
+export function PasswordScreen({ reset = false }: { reset?: boolean }) {
+  const [email, setEmail] = useState(""); const [password,setPassword] = useState(""); const [confirm,setConfirm] = useState("");
+  const [recovery,setRecovery] = useState(false); const [busy,setBusy] = useState(false); const [error,setError] = useState(""); const [notice,setNotice] = useState("");
+  useEffect(() => { if (!reset) return; const hash = new URLSearchParams(window.location.hash.slice(1)); if (hash.get("type") === "recovery") supabase.auth.getSession().then(({data}) => setRecovery(Boolean(data.session))); }, [reset]);
+  async function submit(e: React.FormEvent) {
+    e.preventDefault(); setError(""); if (reset) { const validation=registrationError(password,confirm); if(validation){setError(validation);return;} if(!recovery){setError("Open the password recovery link from your email first.");return;} }
+    setBusy(true); try { const result=reset ? await supabase.auth.updateUser({password}) : await supabase.auth.resetPasswordForEmail(email,{redirectTo:`${window.location.origin}/reset-password`}); if(result.error) setError(result.error.message); else setNotice(reset ? "Your password has been updated. You can now sign in." : "If this email has an account, a recovery link will be sent. Check your inbox."); } catch {setError("Couldn’t connect. Please try again.");} finally {setBusy(false);}
+  }
+  const field="mt-2 h-12 w-full rounded-xl border border-input bg-card px-4 outline-hidden focus:ring-2 focus:ring-ring";
+  return <div className="flex min-h-svh items-center justify-center px-6 py-12"><div className="motion-enter w-full max-w-md rounded-3xl border border-border bg-card p-8 shadow-card"><BrandLogo className="mx-auto w-32"/><h1 className="mt-8 font-display text-3xl text-primary">{reset ? "Set a new password" : "Forgot your password?"}</h1><p className="mt-3 text-sm text-muted-foreground">{reset ? "Use the recovery link sent to your inbox." : "We’ll send a link to help you get back to your adventure."}</p>{notice ? <p role="status" className="mt-6 rounded-xl bg-secondary p-4">{notice}</p> : <form onSubmit={submit} className="mt-6 space-y-5">{reset ? <><label className="block text-sm">New password<input aria-label="New password" type="password" required value={password} onChange={e=>setPassword(e.target.value)} className={field}/></label><label className="block text-sm">Confirm password<input aria-label="Confirm password" type="password" required value={confirm} onChange={e=>setConfirm(e.target.value)} className={field}/></label></> : <label className="block text-sm">Email address<input aria-label="Email address" type="email" required value={email} onChange={e=>setEmail(e.target.value)} className={field}/></label>}{error && <p role="alert" className="text-sm text-destructive">{error}</p>}<Button disabled={busy} className="h-12 w-full rounded-full">{busy ? "Please wait…" : reset ? "Update password" : "Send recovery link"}</Button></form>}<Link to="/auth" className="mt-6 block text-center text-sm font-semibold text-primary underline">Back to login</Link></div></div>;
+}

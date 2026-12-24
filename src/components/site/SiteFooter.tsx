@@ -8,7 +8,7 @@ export function SiteFooter() {
         <div className="md:col-span-2">
           <div className="flex items-center gap-2.5">
             <LogoMark />
-            <span className="font-display text-xl">Tunis Outdoor Experiences</span>
+            <span className="font-display text-xl">Bar w Bhar</span>
           </div>
           <p className="mt-4 max-w-sm text-sm text-primary-foreground/70">
             Nautical activities and camping experiences in the capital — part of Tunis, Arab Tourism Capital 2027.

@@ -30,7 +30,7 @@ export function ActivityCard({ activity }: { activity: Activity }) {
         </div>
         <div className="mt-auto flex items-end justify-between pt-5">
           <p className="text-sm text-muted-foreground">
-            from <span className="text-lg font-semibold text-foreground">{activity.price} TND</span>
+            Sample from <span className="text-lg font-semibold text-foreground">{activity.price} TND</span>
           </p>
           <Link to="/activity/$id" params={{ id: activity.id }} className="rounded-full bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground hover:bg-primary/90">
             View Details
